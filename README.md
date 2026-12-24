@@ -1,6 +1,6 @@
 # SkillCorner Body Pose Viewer
 
-[![A shot reconstructed in 3D, with the shooter's field of view on the pitch and the view from the shooter's head](viz/viewer.png)](https://gcarbs1.github.io/skillcorner-bodypose-viewer/)
+[![The instant of a goal: body pose of the players around the shooter, their field of view and the path of the ball](viz/goal_instant.png)](https://gcarbs1.github.io/skillcorner-bodypose-viewer/)
 
 ## Overview
 
@@ -14,11 +14,13 @@ Combines SkillCorner's open Body Pose and Game Intelligence data to reconstruct 
 ## Structure
 
 - `notebooks/00-data_collection.ipynb`: downloads the official files, selects possessions ending in a shot, compacts the pose frames, and exports the audited viewer data.
+- `notebooks/01-goal_figure.ipynb`: draws the figure above from the viewer data.
 - `data/raw/`: original files downloaded by the notebook and excluded from version control.
 - `data/processed/`: final tables containing the shots and collection metrics.
 - `docs/`: visual architecture and stadium performance decisions.
 - `index.html` and `html/`: Three.js viewer with styles, application logic, stadium, compact data, and local dependencies.
-- `viz/`: image of the viewer.
+- `assets/fonts/`: Gloock and Libre Franklin, used by the figure, with their licences.
+- `viz/`: the figure produced by notebook 01.
 
 ## Setup
 
@@ -28,7 +30,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-The data read by the page is already in the repository. Run the notebook only to rebuild it, then serve the page locally:
+The data read by the page is already in the repository. Run notebook 00 only to rebuild it (01 runs on its own), then serve the page locally:
 
 ```bash
 python3 -m http.server 8000
@@ -38,6 +40,7 @@ python3 -m http.server 8000
 
 | path | contents |
 |---|---|
+| `viz/goal_instant.png` | the players' body pose at the instant of a goal |
 | `data/processed/shots.csv` | one shot per row, with player, team, outcome, position, and pose coverage |
 | `data/processed/collection_audit.csv` | collection counts and coverage indicators |
 | `html/data/manifest.json` | matches, players, joints, bones, and clip metadata |
