@@ -2,7 +2,7 @@
 
 ## Concept
 
-The replay remains the focal point. A large contemporary stadium surrounds it as a restrained spatial instrument: continuous stands establish scale, the pitch is the brightest surface, and the shooter in yellow is the only visual accent.
+The replay remains the focal point. A large contemporary stadium surrounds it as a restrained spatial instrument: continuous stands establish scale, the pitch is the brightest surface, and the shooter is the only player with a filled, larger number.
 
 The stadium is static so the Body Pose replay alone uses the motion budget. Repeated elements are instanced to keep draw calls low.
 
