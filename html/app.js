@@ -79,8 +79,8 @@ const pitch = new THREE.Group(),
   visionLayer = new THREE.Group(),
   actors = new THREE.Group();
 scene.add(pitch, visionLayer, actors);
-const fieldPoint = (x, y, z = 0) => new THREE.Vector3(x, z, y),
-  posePoint = (flat) => new THREE.Vector3(flat[0], flat[2], flat[1]);
+const fieldPoint = (x, y, z = 0) => new THREE.Vector3(x, z, -y),
+  posePoint = (flat) => new THREE.Vector3(flat[0], flat[2], -flat[1]);
 const cameraRig = {
   position: new THREE.Vector3(-7, 46, 61),
   target: new THREE.Vector3(),
@@ -586,7 +586,7 @@ function updatePose(actor, flat) {
       z = flat[joint * 3 + 2];
     valid[joint] =
       Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z);
-    if (valid[joint]) pointBuffer.setXYZ(pointCount++, x, z, y);
+    if (valid[joint]) pointBuffer.setXYZ(pointCount++, x, z, -y);
   }
   for (const [a, b] of bones) {
     if (!valid[a] || !valid[b]) continue;
@@ -594,13 +594,13 @@ function updatePose(actor, flat) {
       lineCount++,
       flat[a * 3],
       flat[a * 3 + 2],
-      flat[a * 3 + 1],
+      -flat[a * 3 + 1],
     );
     lineBuffer.setXYZ(
       lineCount++,
       flat[b * 3],
       flat[b * 3 + 2],
-      flat[b * 3 + 1],
+      -flat[b * 3 + 1],
     );
   }
   pointBuffer.needsUpdate = lineBuffer.needsUpdate = true;
@@ -654,7 +654,7 @@ function updateVision(gaze, shooter) {
     radius = 11.5,
     ox = shooter[2],
     oy = 0.055,
-    oz = shooter[3];
+    oz = -shooter[3];
   buffer.setXYZ(0, ox, oy, oz);
   for (let step = 0; step <= VISION_STEPS; step++) {
     const angle = -halfAngle + (2 * halfAngle * step) / VISION_STEPS;
